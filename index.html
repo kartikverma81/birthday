@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    margin-top: 100px;
+    color: white;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: green;
+    color: white;
+}
+
+#no {
+    background-color: red;
+    color: white;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="screen1" class="active">
+    <h1>🎉 Happy Birthday My Love Yashika Sharma 💖</h1>
+    <button onclick="nextScreen()">Enter ❤️</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="screen">
+    <h1>Do you love me? 😏</h1>
+    <button id="yes" onclick="love()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 💀</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="screen">
+    <h1>I Love You Too 💖😘</h1>
+</div>
+
+<script>
+function nextScreen() {
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+}
+
+// No button bhaagega 😈
+function moveNo() {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight;
+
+    let noBtn = document.getElementById("no");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Yes click
+function love() {
+    document.getElementById("screen2").classList.remove("active");
+    document.getElementById("screen3").classList.add("active");
+}
+</script>
+
+</body>
+</html>
